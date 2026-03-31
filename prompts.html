@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Animation Prompts — The Pro Man Inc.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'DM Sans',sans-serif;background:#0B212D;color:#F8F7F4;min-height:100vh;padding:2rem}
+  .container{max-width:900px;margin:0 auto}
+  h1{font-family:'Instrument Serif',serif;font-size:2.5rem;margin-bottom:.5rem;color:#39A3D1}
+  h2{font-family:'Instrument Serif',serif;font-size:1.5rem;margin-bottom:1rem;color:#D4A843}
+  p.subtitle{color:#8A9BAE;margin-bottom:2rem;font-size:1.1rem}
+  .tabs{display:flex;gap:.5rem;margin-bottom:0;flex-wrap:wrap}
+  .tab{padding:.75rem 1.5rem;background:#1A2A3A;border:1px solid #2A3A4A;border-bottom:none;border-radius:8px 8px 0 0;cursor:pointer;color:#8A9BAE;font-weight:500;transition:all .2s}
+  .tab.active{background:#1E2D3D;color:#39A3D1;border-color:#39A3D1;border-bottom-color:#1E2D3D}
+  .tab:hover{color:#F8F7F4}
+  .prompt-panel{display:none;background:#1E2D3D;border:1px solid #2A3A4A;border-radius:0 8px 8px 8px;padding:2rem;position:relative}
+  .prompt-panel.active{display:block}
+  .prompt-text{background:#0B212D;border:1px solid #2A3A4A;border-radius:8px;padding:1.5rem;font-family:'DM Sans',monospace;font-size:.95rem;line-height:1.7;color:#C8D6E0;white-space:pre-wrap;margin-bottom:1rem}
+  .copy-btn{position:absolute;top:1rem;right:1rem;background:#39A3D1;color:#fff;border:none;padding:.5rem 1.25rem;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.9rem;transition:all .2s}
+  .copy-btn:hover{background:#2D8BB5}
+  .copy-btn.copied{background:#2D8A4E}
+  .label{display:inline-block;background:#39A3D1;color:#0B212D;padding:.2rem .6rem;border-radius:4px;font-size:.75rem;font-weight:700;text-transform:uppercase;margin-bottom:.75rem}
+  .section{margin-bottom:3rem}
+  .note{background:#1A2A3A;border-left:3px solid #D4A843;padding:1rem 1.5rem;border-radius:0 8px 8px 0;margin-top:1.5rem;color:#8A9BAE;font-size:.9rem;line-height:1.6}
+  .note strong{color:#D4A843}
+  .variations{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1.5rem}
+  .var-card{background:#0B212D;border:1px solid #2A3A4A;border-radius:8px;padding:1.25rem}
+  .var-card h3{font-size:1rem;color:#39A3D1;margin-bottom:.5rem}
+  .var-card p{font-size:.85rem;color:#8A9BAE;line-height:1.5}
+  hr{border:none;border-top:1px solid #2A3A4A;margin:2rem 0}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="section">
+    <h1>Hero Animation Prompts</h1>
+    <p class="subtitle">AI-generated asset prompts for The Pro Man Inc. scroll-driven hero section.<br>Copy and paste into your AI tools (Higgsfield for video, any image generator for stills).</p>
+  </div>
+
+  <div class="section">
+    <h2>Concept: Before/After Fence Transformation</h2>
+    <p style="color:#C8D6E0;margin-bottom:1.5rem;">A backyard with a deteriorating old fence transforms into a pristine, freshly-built cedar privacy fence. The camera is locked off — only the fence changes.</p>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('before')">Prompt A — Before</div>
+      <div class="tab" onclick="showTab('after')">Prompt B — After</div>
+      <div class="tab" onclick="showTab('video')">Prompt C — Video</div>
+    </div>
+
+    <div class="prompt-panel active" id="panel-before">
+      <button class="copy-btn" onclick="copyPrompt(this, 'prompt-before')">Copy</button>
+      <span class="label">Image Generator — Before State</span>
+      <div class="prompt-text" id="prompt-before">Professional photography of a residential backyard with a deteriorating wooden fence, centered in frame, shot from a straight-on angle at eye level. The fence is weathered and gray, with warped boards, missing pickets, leaning posts, and visible rot at the base. Overgrown grass creeps along the fence line. The yard is otherwise tidy — green lawn, a few mature trees in the background, a typical Ontario suburban backyard.
+
+Late afternoon golden hour light, soft shadows. The mood is neglected but not abandoned — this is a real homeowner's yard that needs work.
+
+Photorealistic rendering, 16:9 aspect ratio.
+Shot on Phase One IQ4 150MP, 80mm lens, f/5.6, natural ambient light with gentle fill.
+Clean composition with the fence as the dominant subject occupying the middle third of the frame.</div>
+    </div>
+
+    <div class="prompt-panel" id="panel-after">
+      <button class="copy-btn" onclick="copyPrompt(this, 'prompt-after')">Copy</button>
+      <span class="label">Image Generator — After State</span>
+      <div class="prompt-text" id="prompt-after">Professional photography of a residential backyard with a brand-new cedar privacy fence, centered in frame, shot from the SAME straight-on angle at eye level as the before image. The fence is pristine — fresh golden-brown cedar boards with tight, consistent spacing, perfectly plumb posts with clean post caps, and a custom-built gate that matches the fence seamlessly. The grass along the fence line is trimmed clean.
+
+Same backyard, same trees, same afternoon golden hour light — only the fence has changed. The transformation is dramatic and satisfying.
+
+Photorealistic rendering, 16:9 aspect ratio.
+Same camera position, same lens, same lighting — shot on Phase One IQ4 150MP, 80mm lens, f/5.6.
+The cedar wood grain is visible and warm. The fence looks solid, professional, and built to last.</div>
+    </div>
+
+    <div class="prompt-panel" id="panel-video">
+      <button class="copy-btn" onclick="copyPrompt(this, 'prompt-video')">Copy</button>
+      <span class="label">Higgsfield — Video Transition</span>
+      <div class="prompt-text" id="prompt-video">START FRAME: A residential backyard with a deteriorating old wooden fence — gray, warped boards, missing pickets, leaning posts, visible rot. Late afternoon golden hour light. Straight-on eye-level shot.
+
+END FRAME: The same backyard, same angle, same lighting — but the old fence has been completely replaced with a brand-new cedar privacy fence. Pristine golden-brown boards, perfectly plumb posts, clean post caps, custom gate. The transformation is complete.
+
+TRANSITION: The old fence boards smoothly transform into new cedar — starting from the left post and sweeping right across the frame. Warped gray wood straightens, brightens, and becomes fresh golden cedar. Posts straighten upright. Missing pickets fill in. The gate materializes and closes with a satisfying click. The grass along the fence line cleans up as the transformation passes.
+
+The movement is smooth, progressive, and deeply satisfying — like watching years of work happen in seconds.
+
+STYLE: Photorealistic, natural backyard setting, locked-off tripod shot, golden hour lighting.
+DURATION: 5-6 seconds. ASPECT RATIO: 16:9.</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="section">
+    <h2>Prompt Variations</h2>
+    <div class="variations">
+      <div class="var-card">
+        <h3>Reverse Version</h3>
+        <p>Run the video in reverse — new fence deteriorates back to old. Equally compelling for scroll-back interaction. Just reverse Prompt C's start/end frames.</p>
+      </div>
+      <div class="var-card">
+        <h3>Loop Version</h3>
+        <p>Before → After → Before — seamless loop. Generate two videos (forward + reverse) and concatenate. Great for autoplay backgrounds.</p>
+      </div>
+      <div class="var-card">
+        <h3>Slow-Mo Version</h3>
+        <p>Extend duration to 8-10 seconds for a more cinematic feel. Add "DURATION: 8-10 seconds" to Prompt C. More frames = smoother scroll animation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Next step:</strong> Paste Prompt A and B into your image generator. Paste Prompt C into Higgsfield with the generated images as reference frames. Once you have the MP4, provide it and I'll extract frames and wire up the scroll-driven hero animation.
+  </div>
+</div>
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.prompt-panel').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+}
+function copyPrompt(btn,id){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='Copied!';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied')},2000);
+  });
+}
+</script>
+</body>
+</html>

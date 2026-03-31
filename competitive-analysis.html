@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitive Intelligence Report — The Pro Man Inc.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --cream-dark: #F0EBE3;
+      --ink: #1A1A1A;
+      --ink-light: #4A4A4A;
+      --ink-muted: #7A7A7A;
+      --brand-blue: #39A3D1;
+      --brand-blue-dark: #2B8AB5;
+      --brand-blue-light: #E8F4FA;
+      --green: #2E8B57;
+      --green-bg: #E8F5EE;
+      --yellow: #D4A017;
+      --yellow-bg: #FDF6E3;
+      --red: #C0392B;
+      --red-bg: #FDEDEC;
+      --card-shadow: 0 2px 12px rgba(26, 26, 26, 0.06);
+      --card-shadow-hover: 0 4px 24px rgba(26, 26, 26, 0.10);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* ── Grain Texture Overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4 {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    h1 { font-size: 3rem; letter-spacing: -0.02em; }
+    h2 { font-size: 2rem; letter-spacing: -0.01em; margin-bottom: 1rem; }
+    h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    h4 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+
+    p { margin-bottom: 1rem; color: var(--ink-light); }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    section:last-child { border-bottom: none; }
+
+    /* ── Cover Page ── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      border-bottom: none;
+      position: relative;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 3px;
+      background: var(--brand-blue);
+      border-radius: 2px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: var(--brand-blue-light);
+      color: var(--brand-blue-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      margin-bottom: 2.5rem;
+    }
+
+    .cover h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .cover-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+      margin-bottom: 3rem;
+      max-width: 500px;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .cover-meta strong {
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    /* ── Section Labels ── */
+    .section-label {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover { box-shadow: var(--card-shadow-hover); }
+
+    /* ── Competitor Cards ── */
+    .competitor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .competitor-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.4rem;
+      line-height: 1.3;
+    }
+
+    .competitor-url {
+      font-size: 0.82rem;
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .score-high { background: var(--green-bg); color: var(--green); }
+    .score-mid { background: var(--yellow-bg); color: var(--yellow); }
+    .score-low { background: var(--red-bg); color: var(--red); }
+
+    .color-swatches {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+
+    .strengths-weaknesses {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .strengths-weaknesses { grid-template-columns: 1fr; }
+    }
+
+    .sw-column h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .sw-column.strengths h4 { color: var(--green); }
+    .sw-column.weaknesses h4 { color: var(--red); }
+
+    .sw-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sw-column li {
+      padding: 0.35rem 0;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .sw-column.strengths li::before {
+      content: '+';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .sw-column.weaknesses li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* ── Comparison Table ── */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.85rem;
+    }
+
+    thead {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    thead th {
+      padding: 0.9rem 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    thead th:first-child {
+      border-radius: var(--radius) 0 0 0;
+    }
+
+    thead th:last-child {
+      border-radius: 0 var(--radius) 0 0;
+    }
+
+    tbody td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--cream-dark);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr:nth-child(even) { background: var(--cream); }
+
+    tbody tr.highlight-row {
+      background: var(--brand-blue-light) !important;
+      font-weight: 500;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+
+    .dot-green { background: var(--green); }
+    .dot-yellow { background: var(--yellow); }
+    .dot-red { background: var(--red); }
+    .dot-gray { background: #ccc; }
+
+    /* ── SEO Table ── */
+    .seo-keyword {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .rank-badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .rank-1 { background: var(--brand-blue-light); color: var(--brand-blue-dark); }
+    .rank-top { background: var(--green-bg); color: var(--green); }
+    .rank-mid { background: var(--yellow-bg); color: var(--yellow); }
+    .rank-low { background: var(--cream-dark); color: var(--ink-muted); }
+
+    /* ── Patterns List ── */
+    .pattern-list {
+      counter-reset: pattern;
+      list-style: none;
+      padding: 0;
+    }
+
+    .pattern-list li {
+      counter-increment: pattern;
+      padding: 1rem 1rem 1rem 3.5rem;
+      background: #fff;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(0,0,0,0.04);
+      position: relative;
+      color: var(--ink-light);
+      font-size: 0.95rem;
+    }
+
+    .pattern-list li::before {
+      content: counter(pattern, decimal-leading-zero);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.1rem;
+      color: var(--brand-blue);
+      font-weight: 400;
+    }
+
+    /* ── Recommendation Cards ── */
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .rec-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(0,0,0,0.04);
+      border-top: 3px solid var(--brand-blue);
+    }
+
+    .rec-card h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .rec-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* ── Executive Summary Highlight ── */
+    .exec-highlight {
+      background: #fff;
+      border-left: 4px solid var(--brand-blue);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.75rem 2rem;
+      box-shadow: var(--card-shadow);
+      margin: 1.5rem 0;
+    }
+
+    .exec-highlight p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--ink-light);
+      margin: 0;
+    }
+
+    .exec-highlight p strong {
+      color: var(--ink);
+    }
+
+    /* ── Key Stat Row ── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    @media (max-width: 600px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      text-align: center;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .stat-number {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.5rem;
+      color: var(--brand-blue);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--brand-blue);
+      border-radius: 2px;
+      margin: 2rem 0;
+    }
+
+    /* ── Footer ── */
+    .report-footer {
+      text-align: center;
+      padding: 3rem 0 4rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .report-footer .brand-line {
+      color: var(--brand-blue);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* ══════════════════════════════
+       PRINT STYLES
+       ══════════════════════════════ */
+    @media print {
+      body {
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body::before { display: none; }
+
+      .cover {
+        min-height: auto;
+        padding: 3in 0 2in;
+        page-break-after: always;
+      }
+
+      section {
+        page-break-inside: avoid;
+        border-bottom: none;
+        padding: 1.5rem 0;
+      }
+
+      .card, .rec-card, .pattern-list li, .stat-card, .exec-highlight {
+        box-shadow: none;
+        border: 1px solid #e0e0e0;
+        break-inside: avoid;
+      }
+
+      .table-wrapper {
+        box-shadow: none;
+        border: 1px solid #e0e0e0;
+      }
+
+      .card:hover { box-shadow: none; }
+
+      h2 { page-break-after: avoid; }
+
+      .competitor-card-section {
+        page-break-inside: avoid;
+      }
+
+      .page { max-width: 100%; padding: 0 0.5in; }
+
+      table { font-size: 0.75rem; }
+    }
+
+    @page {
+      size: letter;
+      margin: 0.75in;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ COVER PAGE ═══════════════ -->
+  <div class="page">
+    <section class="cover">
+      <div class="cover-badge">Confidential</div>
+      <h1>Competitive Intelligence<br>Report</h1>
+      <p class="cover-subtitle">
+        Residential Fence &amp; Deck Market<br>
+        Mississauga &amp; Etobicoke, Ontario
+      </p>
+      <div class="cover-meta">
+        <span>Prepared for <strong>The Pro Man Inc.</strong></span>
+        <span>March 2026</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ EXECUTIVE SUMMARY ═══════════════ -->
+    <section>
+      <span class="section-label">01 &mdash; Executive Summary</span>
+      <h2>Market Position &amp; Key Findings</h2>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-number">#1</div>
+          <div class="stat-label">Google Rank<br>"fence contractor mississauga"</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Direct Competitors<br>Analyzed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Owner-Operated<br>in the Market (You)</div>
+        </div>
+      </div>
+
+      <div class="exec-highlight">
+        <p>
+          The Pro Man Inc. currently ranks <strong>#1 for "fence contractor mississauga"</strong> &mdash; a strong organic position that most competitors cannot match.
+          The competitive landscape includes five direct competitors ranging from modern boutique sites (Property Fence) to large multi-service operations (Park City, Spring Man).
+        </p>
+      </div>
+
+      <div class="exec-highlight" style="border-left-color: var(--green); margin-top: 1rem;">
+        <p>
+          <strong>The Pro Man Inc.'s strongest differentiator &mdash; owner-operated, no subcontractors &mdash; is unique in this market</strong> and should be the centerpiece of the new website.
+          No other analyzed competitor makes this claim. Combined with the existing #1 organic ranking, the new site has a clear opportunity to
+          convert that traffic at a significantly higher rate by building trust through transparency, real project photography, and social proof.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ COMPETITOR PROFILES ═══════════════ -->
+    <section>
+      <span class="section-label">02 &mdash; Competitor Profiles</span>
+      <h2>Detailed Competitor Analysis</h2>
+      <p>Five direct competitors were evaluated across design quality, SEO performance, content depth, social proof, mobile experience, and conversion optimization.</p>
+
+      <div class="divider"></div>
+
+      <!-- Competitor 1 -->
+      <div class="card competitor-card-section">
+        <div class="competitor-header">
+          <div>
+            <div class="competitor-name">The Fence Builder</div>
+            <a href="https://thefencebuilder.ca" class="competitor-url" target="_blank">thefencebuilder.ca</a>
+          </div>
+          <span class="score-badge score-mid">7 / 10</span>
+        </div>
+        <div class="color-swatches">
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #888;"></span>
+            Unknown &mdash; site could not be fully evaluated for design
+          </span>
+        </div>
+        <div class="strengths-weaknesses">
+          <div class="sw-column strengths">
+            <h4>Strengths</h4>
+            <ul>
+              <li>Strong SEO presence in Mississauga market</li>
+              <li>Focused specifically on fencing services</li>
+              <li>Mississauga-centric targeting and content</li>
+            </ul>
+          </div>
+          <div class="sw-column weaknesses">
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Site design could not be fully evaluated</li>
+              <li>Limited publicly accessible performance data</li>
+              <li>Brand colors and visual identity unclear</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitor 2 -->
+      <div class="card competitor-card-section">
+        <div class="competitor-header">
+          <div>
+            <div class="competitor-name">Property Fence</div>
+            <a href="https://propertyfence.ca" class="competitor-url" target="_blank">propertyfence.ca</a>
+          </div>
+          <span class="score-badge score-high">8 / 10 &mdash; Best Design</span>
+        </div>
+        <div class="color-swatches">
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #FC744A;"></span>
+            Orange #FC744A
+          </span>
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #1A2C59;"></span>
+            Navy #1A2C59
+          </span>
+        </div>
+        <div class="strengths-weaknesses">
+          <div class="sw-column strengths">
+            <h4>Strengths</h4>
+            <ul>
+              <li>Modern Tailwind/Astro build &mdash; fast, accessible</li>
+              <li>WSIB certified &mdash; prominently displayed</li>
+              <li>Year-round installation messaging</li>
+              <li>Neighborhood-level geo-targeting (Etobicoke)</li>
+              <li>Clean UI with strong call-to-action placement</li>
+            </ul>
+          </div>
+          <div class="sw-column weaknesses">
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Etobicoke-only focus &mdash; no Mississauga</li>
+              <li>No portfolio or gallery of completed work</li>
+              <li>No testimonials on service pages</li>
+              <li>Narrow geographic market limits growth</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitor 3 -->
+      <div class="card competitor-card-section">
+        <div class="competitor-header">
+          <div>
+            <div class="competitor-name">Mississauga Landscaping Terravida</div>
+            <a href="https://mississaugalandscaping.ca" class="competitor-url" target="_blank">mississaugalandscaping.ca</a>
+          </div>
+          <span class="score-badge score-mid">5 / 10</span>
+        </div>
+        <div class="color-swatches">
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #7ED957;"></span>
+            Green #7ED957
+          </span>
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #0F1827;"></span>
+            Dark #0F1827
+          </span>
+        </div>
+        <div class="strengths-weaknesses">
+          <div class="sw-column strengths">
+            <h4>Strengths</h4>
+            <ul>
+              <li>Wide service area coverage</li>
+              <li>30 years of experience claim</li>
+              <li>Established local brand recognition</li>
+            </ul>
+          </div>
+          <div class="sw-column weaknesses">
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Fencing is an afterthought &mdash; not a core service</li>
+              <li>Generic, boilerplate copy throughout site</li>
+              <li>Heavy reliance on stock imagery</li>
+              <li>Template-based design, not differentiated</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitor 4 -->
+      <div class="card competitor-card-section">
+        <div class="competitor-header">
+          <div>
+            <div class="competitor-name">Park City Landscaping</div>
+            <a href="https://parkcityinc.ca" class="competitor-url" target="_blank">parkcityinc.ca</a>
+          </div>
+          <span class="score-badge score-mid">7 / 10</span>
+        </div>
+        <div class="color-swatches">
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #7DC249;"></span>
+            Green #7DC249
+          </span>
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #838D95;"></span>
+            Gray #838D95
+          </span>
+        </div>
+        <div class="strengths-weaknesses">
+          <div class="sw-column strengths">
+            <h4>Strengths</h4>
+            <ul>
+              <li>Project case studies with real detail</li>
+              <li>Cost estimator tool &mdash; interactive engagement</li>
+              <li>Google reviews embedded for social proof</li>
+              <li>Professional, multi-service positioning</li>
+            </ul>
+          </div>
+          <div class="sw-column weaknesses">
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Fencing is one of many services &mdash; diluted focus</li>
+              <li>Robots noindex &mdash; not competing in organic search</li>
+              <li>Broad service list reduces fencing authority</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitor 5 -->
+      <div class="card competitor-card-section">
+        <div class="competitor-header">
+          <div>
+            <div class="competitor-name">Spring Man Canada</div>
+            <a href="https://springmancanada.ca" class="competitor-url" target="_blank">springmancanada.ca</a>
+          </div>
+          <span class="score-badge score-low">4 / 10</span>
+        </div>
+        <div class="color-swatches">
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #75D69C;"></span>
+            Green #75D69C
+          </span>
+          <span class="swatch">
+            <span class="swatch-dot" style="background: #1A237E;"></span>
+            Indigo #1A237E
+          </span>
+        </div>
+        <div class="strengths-weaknesses">
+          <div class="sw-column strengths">
+            <h4>Strengths</h4>
+            <ul>
+              <li>Multi-language support broadens reach</li>
+              <li>Wide geographic service area</li>
+              <li>Established multi-service brand</li>
+            </ul>
+          </div>
+          <div class="sw-column weaknesses">
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Dated WordPress design with visual clutter</li>
+              <li>Plugin bloat &mdash; slow performance</li>
+              <li>Thin, low-value content across pages</li>
+              <li>No portfolio or project photography</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ COMPARISON TABLE ═══════════════ -->
+    <section>
+      <span class="section-label">03 &mdash; Competitive Comparison</span>
+      <h2>Side-by-Side Matrix</h2>
+      <p>A multi-dimensional comparison across eight key performance indicators. The Pro Man Inc. is benchmarked against all five competitors.</p>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot dot-green"></span> Strong</span>
+        <span class="legend-item"><span class="dot dot-yellow"></span> Moderate</span>
+        <span class="legend-item"><span class="dot dot-red"></span> Weak</span>
+        <span class="legend-item"><span class="dot dot-gray"></span> Unknown</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>The Pro Man</th>
+              <th>Fence Builder</th>
+              <th>Property Fence</th>
+              <th>Terravida</th>
+              <th>Park City</th>
+              <th>Spring Man</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>Design Quality</td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-gray"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-red"></span></td>
+            </tr>
+            <tr>
+              <td>SEO Strength</td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-red"></span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Content Depth</td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-red"></span></td>
+            </tr>
+            <tr>
+              <td>Social Proof</td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-red"></span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Mobile Experience</td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-gray"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-red"></span></td>
+            </tr>
+            <tr>
+              <td>CTA Clarity</td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-red"></span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Portfolio</td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-gray"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-red"></span></td>
+            </tr>
+            <tr>
+              <td>Accessibility</td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-gray"></span></td>
+              <td><span class="dot dot-green"></span></td>
+              <td><span class="dot dot-red"></span></td>
+              <td><span class="dot dot-yellow"></span></td>
+              <td><span class="dot dot-red"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.75rem;">
+        <strong>Key insight:</strong> Property Fence leads in design and UX but lacks portfolio and social proof.
+        The Pro Man Inc. leads in SEO and has an existing portfolio &mdash; the new site should combine both strengths.
+      </p>
+    </section>
+
+    <!-- ═══════════════ SEO LANDSCAPE ═══════════════ -->
+    <section>
+      <span class="section-label">04 &mdash; SEO Landscape</span>
+      <h2>Search Visibility by Keyword</h2>
+      <p>Organic ranking positions for the five highest-value search terms in the Mississauga and Etobicoke residential fence market.</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="min-width: 220px;">Keyword</th>
+              <th>The Pro Man</th>
+              <th>Fence Builder</th>
+              <th>Property Fence</th>
+              <th>Terravida</th>
+              <th>Park City</th>
+              <th>Spring Man</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="seo-keyword">fence contractor mississauga</td>
+              <td><span class="rank-badge rank-1">#1</span></td>
+              <td><span class="rank-badge rank-top">Top 5</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+              <td><span class="rank-badge rank-mid">Page 1</span></td>
+              <td><span class="rank-badge rank-low">noindex</span></td>
+              <td><span class="rank-badge rank-low">Page 2+</span></td>
+            </tr>
+            <tr>
+              <td class="seo-keyword">fence installation etobicoke</td>
+              <td><span class="rank-badge rank-mid">Page 1</span></td>
+              <td><span class="rank-badge rank-mid">Page 1</span></td>
+              <td><span class="rank-badge rank-1">#1</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+              <td><span class="rank-badge rank-low">noindex</span></td>
+              <td><span class="rank-badge rank-low">Page 2+</span></td>
+            </tr>
+            <tr>
+              <td class="seo-keyword">wood fence installation mississauga</td>
+              <td><span class="rank-badge rank-1">#1</span></td>
+              <td><span class="rank-badge rank-top">Top 5</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+              <td><span class="rank-badge rank-low">Page 2+</span></td>
+              <td><span class="rank-badge rank-low">noindex</span></td>
+              <td><span class="rank-badge rank-low">Page 2+</span></td>
+            </tr>
+            <tr>
+              <td class="seo-keyword">deck builder mississauga</td>
+              <td><span class="rank-badge rank-mid">Page 1</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+              <td><span class="rank-badge rank-mid">Page 1</span></td>
+              <td><span class="rank-badge rank-low">noindex</span></td>
+              <td><span class="rank-badge rank-mid">Page 1</span></td>
+            </tr>
+            <tr>
+              <td class="seo-keyword">fence removal mississauga</td>
+              <td><span class="rank-badge rank-top">Top 5</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+              <td><span class="rank-badge rank-low">noindex</span></td>
+              <td><span class="rank-badge rank-low">&mdash;</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exec-highlight" style="margin-top: 1.5rem;">
+        <p>
+          <strong>The Pro Man Inc. owns the Mississauga fence search landscape.</strong>
+          The main opportunity gap is Etobicoke, where Property Fence dominates.
+          A dedicated Etobicoke service page with neighborhood-level content could close this gap.
+          The "deck builder mississauga" keyword is competitive &mdash; a strong dedicated deck page would strengthen positioning.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TOP 10% PATTERNS ═══════════════ -->
+    <section>
+      <span class="section-label">05 &mdash; Top 10% Patterns</span>
+      <h2>What Winning Sites Do Differently</h2>
+      <p>Common patterns found across the highest-performing contractor websites that the bottom performers consistently lack.</p>
+
+      <ol class="pattern-list">
+        <li>
+          <strong>Service-specific landing pages per fence type.</strong>
+          Top sites create individual pages for wood fences, vinyl fences, chain link, privacy fences, and more.
+          Each page is optimized for its own keyword cluster, dramatically increasing organic surface area.
+        </li>
+        <li>
+          <strong>Real photography &mdash; not stock imagery.</strong>
+          The highest-converting contractor sites show actual completed projects with before/after shots,
+          close-up details, and wide-angle views. Stock photos signal "template business" to visitors.
+        </li>
+        <li>
+          <strong>Clear 3&ndash;4 step process visualization.</strong>
+          Winning sites make the customer journey simple: "Request Quote &rarr; Site Visit &rarr; Installation &rarr; Enjoy."
+          This reduces anxiety and makes the next step obvious.
+        </li>
+        <li>
+          <strong>Embedded social proof throughout.</strong>
+          Google review widgets, WSIB certification badges, insurance logos, and customer testimonials
+          are placed contextually on service pages &mdash; not isolated on a single testimonials page.
+        </li>
+        <li>
+          <strong>Detailed FAQ sections for SEO and trust.</strong>
+          Top performers include 5&ndash;10 frequently asked questions on each service page,
+          targeting long-tail search queries while simultaneously building trust with uncertain visitors.
+        </li>
+      </ol>
+    </section>
+
+    <!-- ═══════════════ RECOMMENDED DIRECTION ═══════════════ -->
+    <section>
+      <span class="section-label">06 &mdash; Recommended Design Direction</span>
+      <h2>Strategic Recommendations</h2>
+      <p>Based on the competitive analysis, these are the seven design and content priorities for The Pro Man Inc.'s new website.</p>
+
+      <div class="rec-grid">
+        <div class="rec-card">
+          <h4>Keep &amp; Elevate the Brand Blue</h4>
+          <p>
+            The #39A3D1 blue is distinctive in a market dominated by greens.
+            Elevate it with a modern palette: cream backgrounds, clean typography,
+            and the blue reserved for CTAs and key accents.
+          </p>
+        </div>
+        <div class="rec-card">
+          <h4>Lead with Owner-Operated</h4>
+          <p>
+            "Owner on every job. No subcontractors. Ever." &mdash;
+            This is the single most powerful differentiator in the market.
+            Feature it on the homepage hero, about page, and every service page.
+          </p>
+        </div>
+        <div class="rec-card">
+          <h4>Modern, Clean Design</h4>
+          <p>
+            Take inspiration from Property Fence's Tailwind/Astro approach:
+            fast load times, accessible markup, mobile-first layout,
+            and clean visual hierarchy. Outclass them with real content.
+          </p>
+        </div>
+        <div class="rec-card">
+          <h4>Real Project Photography</h4>
+          <p>
+            Leverage the existing portfolio with professional-grade project photos.
+            Before/after pairs, neighborhood-tagged galleries, and detail shots
+            that stock-heavy competitors cannot replicate.
+          </p>
+        </div>
+        <div class="rec-card">
+          <h4>Dedicated Service Pages</h4>
+          <p>
+            Create individual pages for each fence type and service (wood, vinyl, chain link,
+            privacy, deck, fence removal) &mdash; each with FAQ, CTA, and local schema markup.
+          </p>
+        </div>
+        <div class="rec-card">
+          <h4>Embedded Google Reviews</h4>
+          <p>
+            Integrate Google review widgets directly into the homepage and service pages.
+            Park City does this well &mdash; replicate and improve with
+            review snippets contextual to each service.
+          </p>
+        </div>
+        <div class="rec-card" style="grid-column: 1 / -1;">
+          <h4>Schema Markup &amp; Technical SEO</h4>
+          <p>
+            Implement LocalBusiness and FenceContractor schema markup, ensuring Google rich results
+            display business hours, service area, rating, and contact info directly in search.
+            Combined with the existing #1 ranking, this will further increase click-through rate and
+            maintain dominance as competitors improve their sites.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <div class="report-footer">
+      <div class="brand-line">The Pro Man Inc. &mdash; Competitive Intelligence Report</div>
+      <span>March 2026 &bull; Mississauga &amp; Etobicoke, Ontario</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
